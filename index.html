@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dylan McCapes — Systems Engineer</title>
-<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI and mobile systems. Projects: 2ndOpinionMD, FullMetalPacket, CodeScope, ProScope, OGrE, and an AI-systems consulting curriculum." />
+<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI and mobile systems. Projects: 2ndOpinionMD, FullMetalPacket, CodeScope, ProScope, OGrE, the MCP Learning Engine, and an AI-systems consulting curriculum." />
 <style>
   :root{
     --bg:#0b0e14;
@@ -172,7 +172,7 @@
   </header>
 
   <div class="section-head">
-    <h2>Projects <span class="count">/ 6</span></h2>
+    <h2>Projects <span class="count">/ 7</span></h2>
     <button class="toggle-all" id="toggleAll" aria-expanded="false">Expand all</button>
   </div>
 
@@ -282,6 +282,37 @@
       </div>
     </details>
 
+    <!-- MCP Learning Engine -->
+    <details class="card">
+      <summary>
+        <div class="s-main">
+          <div class="s-title"><span class="kind">Bayesian Learning · Distributed MCP</span><h3>MCP Learning Engine</h3></div>
+          <p class="s-one">A domain-agnostic Bayesian scoring core with modular collectors over an MCP bridge — collaborators plug in their own hardware and earn trust from outcomes.</p>
+        </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="body">
+        <p class="highlight">An engine with one job: keep score. Modules emit claims, reality settles them, and the engine bumps exactly <strong>one Beta posterior per module</strong> — then <strong>Thompson sampling</strong> decides who gets believed. It never reads a claim and never looks inside a module.</p>
+        <video class="demo" controls playsinline preload="metadata" poster="media/mcp-learning-engine-poster.jpg">
+          <source src="media/mcp-learning-engine.mp4" type="video/mp4" />
+          <source src="media/mcp-learning-engine.mov" type="video/quicktime" />
+          Your browser doesn't support embedded video — <a href="media/mcp-learning-engine.mp4">download the clip</a>.
+        </video>
+        <span class="demo-cap">Narrated demo (~3&nbsp;min, sound on): a distributed research project where every module is owned by a different researcher on their own machine — a plain sequencer feed, a pipeline with its own internal caller ledger, a full agentic council, and a noisy preprint firehose whose trust gets ground down. Mid-run a partner institution's knowledge graph joins over the MCP bridge at Beta(1,1) and earns its rank live.</span>
+        <p>The contract is two rules. First, <strong>the engine never judges implementation</strong> — a module can be a one-line feed or a full agentic council with debating seats and influence normalized to sum to one; internal sub-ledgers (caller versions, journals, council seats) are the owner's own business, and the engine sees one posterior per module. Second, <strong>a module is a process behind MCP</strong> — a collaborator's hardware can host one, joining at a uniform prior with no configured authority, earning weight purely from settled outcomes.</p>
+        <p>Everything in the demo is computed live: the posteriors and uncertainty bands, the sub-ledger weights folding into emitted confidence, the council's influence math, and the newcomer's cold start. The same architecture runs my production trading-research system — the engine stays small and boring; the intelligence lives at the edges and has to earn its place.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">PyGame</span><span class="tag">Beta-Bernoulli</span><span class="tag">Thompson sampling</span><span class="tag">MCP</span><span class="tag">Distributed collectors</span>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dmccapes4/mcp-learning-engine" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </details>
+
     <!-- OGrE -->
     <details class="card">
       <summary>
@@ -305,9 +336,9 @@
           <span class="tag">Python</span><span class="tag">PyGame</span><span class="tag">Ollama (local LLM)</span><span class="tag">Lorenz-attractor GC</span><span class="tag">Knowledge Graph</span><span class="tag">provenance-engine</span>
         </div>
         <div class="links">
-          <a class="btn primary" href="reflection-feynman.html">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
-            The Feynman Lens
+          <a class="btn primary" href="ogre-explained.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M6.8 7.2 10.4 15M17.6 8.4 13.2 15.6"/></svg>
+            How OGrE works — narrated walkthrough
           </a>
           <a class="btn" href="https://github.com/dmccapes4/ogre-work-intelligence" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>

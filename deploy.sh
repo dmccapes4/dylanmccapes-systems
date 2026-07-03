@@ -21,7 +21,7 @@ echo "▸ Publishing ${ROOT}/index.html → /var/www/index.html"
 install -d /var/www
 install -m 644 "${ROOT}/index.html" /var/www/index.html
 
-for page in reflection-feynman.html; do
+for page in ogre-explained.html; do
   if [[ -f "${ROOT}/${page}" ]]; then
     echo "▸ Publishing ${ROOT}/${page} → /var/www/${page}"
     install -m 644 "${ROOT}/${page}" "/var/www/${page}"
@@ -37,7 +37,16 @@ fi
 chown -R www-data:www-data /var/www
 
 echo "▸ Installing nginx site config"
-install -m 644 "${ROOT}/nginx-site.conf" "/etc/nginx/sites-available/${SITE}"
+# The canonical config (TLS + /mcp proxy sections) lives outside the repo in
+# ~/.nakatomi-secrets/nginx/. Prefer it so a deploy never wipes those sections;
+# the repo's nginx-site.conf is only the bootstrap fallback for a fresh box.
+SECRETS_CONF="/home/dylanmccapes/.nakatomi-secrets/nginx/${SITE}"
+if [[ -f "${SECRETS_CONF}" ]]; then
+  echo "  using canonical copy: ${SECRETS_CONF}"
+  install -m 644 "${SECRETS_CONF}" "/etc/nginx/sites-available/${SITE}"
+else
+  install -m 644 "${ROOT}/nginx-site.conf" "/etc/nginx/sites-available/${SITE}"
+fi
 ln -sf "/etc/nginx/sites-available/${SITE}" "/etc/nginx/sites-enabled/${SITE}"
 rm -f /etc/nginx/sites-enabled/default 2>/dev/null || true
 
