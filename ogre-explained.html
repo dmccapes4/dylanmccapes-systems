@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OGrE — Letting Chaos Decide What to Remember · Dylan McCapes</title>
+<meta name="description" content="OGrE is a live simulation of graph-based work intelligence whose garbage collector is a Lorenz attractor. A knowledge graph that grows, decays, forgets, and resurrects — and lets the geometry of chaos cast the deciding vote on what to keep." />
+<style>
+  :root{
+    --bg:#0b0e14;--bg-soft:#0f1320;--panel:#131a2a;--panel-2:#172132;
+    --border:#243048;--text:#e7ecf5;--muted:#9aa7bd;--accent:#5eead4;--accent-2:#7c9cff;
+    --shadow:0 10px 30px rgba(0,0,0,.35);--radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(124,156,255,.12), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(94,234,212,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 96px}
+  .back{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--accent-2);
+    font-size:.9rem;font-weight:600;margin-bottom:26px
+  }
+  .back:hover{text-decoration:underline}
+  .back svg{width:16px;height:16px}
+  .eyebrow{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--accent);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px
+  }
+  h1{font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+  .dek{color:var(--muted);font-size:1.05rem;margin:0 0 10px;max-width:64ch}
+  .meta{color:var(--muted);font-size:.82rem;font-style:italic;margin:0 0 8px;max-width:62ch}
+  .rule{height:1px;background:var(--border);border:0;margin:30px 0}
+  article h2{font-size:1.28rem;margin:42px 0 12px;letter-spacing:-.01em;padding-top:6px}
+  article h2 .num{color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;margin-right:10px;font-weight:700}
+  article p{margin:0 0 16px;color:#cdd6e6}
+  article strong{color:var(--text);font-weight:600}
+  article em{color:var(--text)}
+  blockquote{
+    margin:20px 0;padding:14px 20px;border-left:3px solid var(--accent);
+    background:linear-gradient(90deg,rgba(94,234,212,.08),transparent);
+    border-radius:0 10px 10px 0;color:var(--text);font-size:1.04rem
+  }
+  pre{
+    background:#0a0d15;border:1px solid var(--border);border-radius:12px;
+    padding:16px 18px;overflow-x:auto;margin:0 0 18px;box-shadow:var(--shadow)
+  }
+  pre code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem;
+    color:#bfe9e0;line-height:1.55;white-space:pre
+  }
+  code.inl{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;
+    background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:1px 6px;color:#bfe9e0
+  }
+  article ul,article ol{margin:0 0 18px;padding-left:22px;color:#cdd6e6}
+  article li{margin:0 0 10px}
+  article li strong{color:var(--text)}
+  video.demo{
+    display:block;width:100%;margin:0 0 10px;border-radius:12px;
+    border:1px solid var(--border);background:#000;box-shadow:var(--shadow)
+  }
+  .demo-cap{display:block;color:var(--muted);font-size:.82rem;margin:0 0 6px}
+  .demo-cap strong{color:var(--accent)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .chip{
+    font-size:.78rem;color:var(--muted);background:var(--panel-2);
+    border:1px solid var(--border);border-radius:999px;padding:4px 12px
+  }
+  .chip b{color:var(--text);font-weight:600}
+  footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--accent-2);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (max-width:520px){.wrap{padding:28px 16px 72px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    Back to projects
+  </a>
+
+  <p class="eyebrow">Graph Memory · Simulation</p>
+  <h1>OGrE: Letting Chaos Decide What to Remember</h1>
+  <p class="dek">A live PyGame simulation of graph-based work intelligence whose garbage collector is a Lorenz attractor. Work items grow into a knowledge graph, decay over time, get forgotten — and can be resurrected — with the geometry of chaos casting the deciding vote.</p>
+  <p class="meta">Walkthrough below is narrated, with on-screen subtitles — sound on.</p>
+
+  <hr class="rule" />
+
+  <article>
+
+    <video class="demo" controls playsinline preload="metadata" poster="media/ogre-demo-poster.jpg">
+      <source src="media/ogre-demo.mp4" type="video/mp4" />
+      <source src="media/ogre-demo.mov" type="video/quicktime" />
+      Your browser doesn't support embedded video — <a href="media/ogre-demo.mp4">download the clip</a>.
+    </video>
+    <span class="demo-cap"><strong>Narrated walkthrough (~3.5 min).</strong> Opens on the animated Lorenz attractor, then a local 14B agent ingests work items while OGrE weaves 5D-connascence edges and the Lorenz GC evicts → forgets → resurrects from the FIFO log. It closes by tuning the policy live — ramping ρ and tightening capacity to forget more. Voice + subtitles explain each phase.</span>
+
+    <h2>The question</h2>
+    <p>Every system that accumulates information eventually faces the same problem: <strong>what should it remember, and what should it let go?</strong> Keep everything and you drown in stale context. Forget aggressively and you lose the thread that mattered. Most software answers this with hand-tuned heuristics — a time-to-live here, a relevance threshold there — and the thresholds are always wrong somewhere.</p>
+    <p>OGrE — <em>Opportunistic Graph-enrichment</em> — answers it differently. It treats memory as a <strong>dynamical system</strong> and hands the final keep-or-evict decision to a chaotic attractor. No magic numbers. Just the geometry.</p>
+
+    <h2><span class="num">1</span>Chaos, first: the Lorenz attractor</h2>
+    <p>The demo opens where the idea lives — three short equations:</p>
+    <pre><code>dx/dt = σ(y − x)
+dy/dt = x(ρ − z) − y
+dz/dt = xy − βz</code></pre>
+    <p>That is the <strong>entire rule.</strong> Yet the solution never settles and never repeats: a single point traces two great wings forever, looping one and then — unpredictably — flipping to the other. This is the Lorenz attractor, the original face of deterministic chaos. Tiny differences in where you start send the trajectory to wildly different places, but it always stays on the butterfly.</p>
+    <p>OGrE's central trick is to make that structure do work: <strong>the left wing means KEEP, the right wing means EVICT.</strong> Instead of a threshold you tuned by hand, the deciding vote is cast by which wing a node's trajectory settles into. Chaos becomes the classifier.</p>
+
+    <h2><span class="num">2</span>Ingest and enrich</h2>
+    <p>Work items enter the graph through a <strong>local Ollama agent</strong> (default: <code class="inl">qwen2.5-coder:14b</code>, GPU-tiered to fit 12&nbsp;GB of VRAM). The agent reads each item and extracts its <strong>concepts, importance, and dependencies</strong> — turning a raw note into a structured node with meaning attached. If Ollama is unreachable, a deterministic heuristic takes over so the simulation always runs.</p>
+    <p>This is the "opportunistic" part: enrichment happens as items arrive, and the richer the extraction, the better everything downstream behaves.</p>
+
+    <h2><span class="num">3</span>5D-connascence edges</h2>
+    <p>Enriched nodes don't sit alone. OGrE weaves them together with <strong>five-dimensional connascence edges</strong> — five distinct kinds of relationship, borrowed from how coupling is reasoned about in software:</p>
+    <div class="legend">
+      <span class="chip"><b>Structural</b> — shared scaffolding</span>
+      <span class="chip"><b>Conceptual</b> — shared meaning</span>
+      <span class="chip"><b>Temporal</b> — close in time</span>
+      <span class="chip"><b>Co-occurrence</b> — appear together</span>
+      <span class="chip"><b>Co-variance</b> — change together</span>
+    </div>
+    <p>In the simulation, <strong>edge color encodes the type and thickness encodes the strength.</strong> The result is not a flat "related/unrelated" graph but a textured one, where the kind of connection is as legible as the fact of it.</p>
+
+    <h2><span class="num">4</span>Decay, propagation, and emergent memory</h2>
+    <p>Every node carries a <strong>vitality</strong> that decays over time — left alone, anything fades. But vitality also <strong>propagates along edges</strong>, so connected work reinforces itself. A node that many others lean on keeps getting topped up.</p>
+    <p>The consequence is the heart of the design: <strong>densely re-referenced clusters hold each other up and become stable attractors</strong> — the graph's long-term memory, glowing green in the demo. Nobody marks them as important. Importance is an <em>emergent</em> property of the decay-and-propagation field, exactly the way a basin of attraction emerges in a dynamical system rather than being stored in a slot.</p>
+
+    <h2><span class="num">5</span>The Lorenz garbage collector</h2>
+    <p>Periodically the garbage collector runs, and this is where the butterfly earns its keep. For each node, OGrE takes its <strong>connectivity, connascence, and vitality</strong> and uses them as the initial coordinates of a point dropped into the Lorenz system. An RK4 integrator follows that point's trajectory, and OGrE watches which wing it settles into:</p>
+    <ul>
+      <li><strong>Left wing → KEEP.</strong> The node stays in the live graph.</li>
+      <li><strong>Right wing → EVICT.</strong> The node is pushed out.</li>
+      <li><strong>Chaotic boundary → REVIEW.</strong> Trajectories near the unstable seam are flagged rather than forced — honest uncertainty instead of a coin flip.</li>
+    </ul>
+    <p>The GC is built on my <code class="inl">provenance-engine</code> package. Crucially, <strong>load-bearing nodes are spared</strong> — if something many others depend on lands in the evict region, it is downgraded to REVIEW rather than removed, so the graph never saws off the branch it is sitting on.</p>
+    <p><strong>REVIEW is not a verdict — it's a handoff to a human.</strong> When the attractor is genuinely undecided, the machine declines to guess and routes the item to a <strong>review portal</strong> where a person makes the call: confirm it as KEEP, or manually evict it. A human eviction routes through the very same FIFO log as a machine one, so a person's decision stays exactly as <em>resurrectable</em> as the GC's. The geometry decides what it can decide confidently; everything on the seam stays under human control.</p>
+
+    <h2><span class="num">6</span>Eviction, forgetting, and resurrection</h2>
+    <p>Evicted nodes don't vanish — they drop into a <strong>100-slot FIFO eviction log.</strong> This is short-term, expiring memory: when the log fills, the oldest evictions fall off the tail and are <strong>forgotten forever.</strong></p>
+    <p>But forgetting isn't always final. When an agent searches the past, it walks the <strong>live graph first, then the eviction log</strong> — and if it finds a referenced item sitting in the log, it <strong>resurrects</strong> it, pulling it back into the live graph (the blue ring in the demo). Something can fade, get evicted, and still be recalled if it turns out to matter again — as long as it hasn't aged off the tail.</p>
+
+    <h2><span class="num">7</span>Tuning the policy: rho and forgetting pressure</h2>
+    <p>The behaviour isn't fixed — it's tuned by the same parameters that shape the attractor. The headline knob is <strong>ρ (rho), the chaos dial.</strong> Turn it up and the butterfly grows more turbulent, so fewer nodes settle <em>confidently</em> into the KEEP wing — more of them fall back into the chaotic seam and land in <strong>REVIEW.</strong> So ρ doesn't decide <em>how much</em> you throw away; it decides <strong>how hard it is to earn long-term memory.</strong> Higher ρ is a stricter bar for confident consolidation.</p>
+    <p>How much you actually forget is a <strong>separate, independent knob: forgetting pressure</strong> — the working-set budget. Tighten that budget and the weakest, least-supported nodes immediately spill into the eviction log. In the closing minute of the demo you can watch both: ρ ramps up and the KEEP cluster visibly thins into REVIEW, then the capacity is tightened and the eviction log fills. <strong>Tune ρ for confidence; tune capacity to forget more.</strong></p>
+
+    <h2><span class="num">8</span>The whole loop</h2>
+    <p>Put together, OGrE is a complete memory lifecycle running on chaos:</p>
+    <pre><code>ingest → enrich → decay → classify → evict → forget → resurrect</code></pre>
+    <p>A working, inspectable model of memory where importance emerges from structure, forgetting is graceful rather than abrupt, and the keep-or-evict verdict is read off the geometry of a chaotic attractor instead of a number someone guessed. The entire lifecycle renders live and records straight to video — what you watched above is the system explaining itself, frame by frame.</p>
+
+  </article>
+
+  <footer>
+    <span>© 2026 Dylan McCapes · <span class="mono">dylanmccapes.systems</span></span>
+    <span><a href="https://github.com/dmccapes4/ogre-work-intelligence" target="_blank" rel="noopener">OGrE on GitHub</a> · <a href="index.html">Projects</a></span>
+  </footer>
+
+</div>
+</body>
+</html>

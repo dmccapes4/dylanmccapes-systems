@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dylan McCapes — Systems Engineer</title>
-<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI and mobile systems. Projects: 2ndOpinionMD, Star Learner, FullMetalPacket, CodeScope, ProScope, OGrE, the MCP Learning Engine, Conflux Atlas, and an AI-systems consulting curriculum." />
+<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI, bare-metal, and mobile systems. Projects: 2ndOpinionMD, kyrios-os, Conflux Atlas, Star Learner, Kangaroo Park, FullMetalPacket, CodeScope, ProScope, OGrE, the MCP Learning Engine, and an AI-systems consulting curriculum." />
 <style>
   :root{
     --bg:#0b0e14;
@@ -114,6 +114,7 @@
     display:block;width:100%;margin:0 0 16px;border-radius:12px;
     border:1px solid var(--border);background:#000;box-shadow:var(--shadow)
   }
+  img.demo{height:auto;background:var(--panel);object-fit:cover}
   .demo-cap{display:block;color:var(--muted);font-size:.82rem;margin:-6px 0 16px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
   .tag{
@@ -172,7 +173,7 @@
   </header>
 
   <div class="section-head">
-    <h2>Projects <span class="count">/ 9</span></h2>
+    <h2>Projects <span class="count">/ 11</span></h2>
     <button class="toggle-all" id="toggleAll" aria-expanded="false">Expand all</button>
   </div>
 
@@ -198,6 +199,33 @@
           <a class="btn primary" href="https://2ndopinionmd.ai" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             Visit 2ndopinionmd.ai
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- kyrios-os -->
+    <details class="card">
+      <summary>
+        <div class="s-main">
+          <div class="s-title"><span class="kind">Bare-Metal ARM64 OS · Graph Authority</span><h3>kyrios-os</h3></div>
+          <p class="s-one">A bare-metal Raspberry Pi 5 operating system where memory is an intelligence graph — paired with an external audit supervisor, a polytonic Greek workbench, and crystal-less BLE instruments.</p>
+        </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="body">
+        <p class="highlight">What if the operating system itself owned the knowledge graph, port authority, decay clock, and cryptographic trace chain — with no Linux kernel underneath? <strong>kyrios</strong> boots straight from SD into a freestanding C and ARM64 assembly kernel on a Raspberry Pi 5, exposing HDMI, USB keyboard, UART, and <span class="mono">wolfSSH</span> directly into the graph.</p>
+        <img class="demo" src="media/kyrios_ottentos_workbench.png" alt="Ottentos polytonic Greek editor and study workbench inside kyrios-os — 3x3 keypad lattice, spoken audio controls, MorphGNT parse, and UChicago Logeion lexicon entries" width="1340" height="820" loading="lazy" />
+        <span class="demo-cap">Ottentos — the standalone SDL2/PyGame polytonic Greek keypad editor and study workbench in <span class="mono">kyrios-os</span>, combining a 3×3 Onset × Cadence phonotactic state machine with eSpeak-NG + ElevenLabs speech, MorphGNT parsing, and UChicago Logeion classical lexica.</span>
+        <p>Inside <span class="mono">_cur.os::onyx-ox)</span>, memory is partitioned into bounded document spaces addressed by logical port numbers (<span class="mono">7037</span> operator, <span class="mono">7038</span> zero-perturbation audit, <span class="mono">7040–7044</span> dynamic tool spaces). Every operation records an append-only SHA-256 hash-chained trace in <span class="mono">record.jsonl</span>; a document’s <strong>clew</strong> reconstructs its complete lineage, while a <span class="mono">rho</span> decay schedule ages unreferenced state toward policy-governed eviction. Across direct Ethernet, UART, and SWD (<span class="mono">BCM2712</span> DAP), a paired Kali node (<strong>onyx</strong>) reads tables and clews on port <span class="mono">7038</span> without writing trace entries or perturbing decay weights.</p>
+        <p>Around the kernel sits a full hardware-and-bench suite: a 206-check ASan/UBSan C + Python host harness that recomputes every table entry, SHA-256 link, and decay weight from raw memory; a five-role local <strong>Llama 3.2</strong> enrichment pipeline (<span class="mono">poetry_journal</span>) enforcing <span class="mono">create-after</span> prerequisite ordering across native tool ports; <strong>ottentos</strong> for polytonic Greek composition and lexical study; and <strong>pico2w-meter</strong>, freestanding <span class="mono">RP2350</span> BLE 5.2 voltmeter firmware that boots without an external 12&nbsp;MHz crystal and disciplines its internal ring oscillator to ~1.3&nbsp;ppm against <span class="mono">CYW43439</span> BLE connection events.</p>
+        <div class="tags">
+          <span class="tag">ARM64 Assembly / C</span><span class="tag">Raspberry Pi 5 · BCM2712</span><span class="tag">Circle · wolfSSH</span><span class="tag">Hash-chained provenance</span><span class="tag">RP2350 BLE · ROSC</span><span class="tag">PyGame · Polytonic Greek</span><span class="tag">Llama 3.2</span>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dmccapes4/-os" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            View on GitHub
           </a>
         </div>
       </div>
@@ -243,45 +271,91 @@
       <summary>
         <div class="s-main">
           <div class="s-title"><span class="kind">Kids Learning Console</span><h3>Star Learner</h3></div>
-          <p class="s-one">A landscape Android kiosk of narrated educational games — ants, planets, and math you can see and touch.</p>
+          <p class="s-one">A locked-down Android kiosk of narrated educational games — ants, garden, planets, math, and language.</p>
         </div>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="body">
-        <p class="highlight">A locked-down phone console for a six-year-old: tap a tile, hear a warm voice, and watch the idea become visible — colonies that balance themselves, a solar system you fly through, math made of countable blocks.</p>
+        <p class="highlight">Take an inexpensive phone, unlock it, and lock it down so it no longer behaves like a phone — it boots into a landscape home shell with a curated catalog of offline educational games and nothing else. Tap a tile, hear a warm voice, and watch the idea become visible.</p>
+        <img class="demo" src="media/star_learner_kiosk.png" alt="Garden Explorer on Star Learner — current farm with raised beds, watering can, and dog" width="1600" height="720" loading="lazy" />
+        <span class="demo-cap">Star Learner — Garden Explorer’s current farm layout on the landscape kiosk.</span>
+
+        <p><strong>Ant Explorer</strong> — guide a worker through a living leaf-cutter nest; collect twelve knowledge stars with short ant documentaries; the colony balances itself through caste homeostasis.</p>
         <video class="demo" controls playsinline preload="metadata" poster="media/ant_explorer_explainer-poster.jpg">
           <source src="media/ant_explorer_explainer.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video — <a href="media/ant_explorer_explainer.mp4">download the clip</a>.
         </video>
-        <span class="demo-cap">Ant Explorer explainer — enter the colony, meet the castes, and see how the nest runs as a living system.</span>
-        <video class="demo" controls playsinline preload="metadata" poster="media/ant_explorer_homeostasis-poster.jpg">
-          <source src="media/ant_explorer_homeostasis.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video — <a href="media/ant_explorer_homeostasis.mp4">download the clip</a>.
+        <span class="demo-cap">Ant Explorer — enter the colony, meet the castes, and see how the nest runs as a living system.</span>
+
+        <p><strong>Garden Explorer</strong> — plant, water, grow, and harvest in a seasonal farmyard; animals, bugs, and knowledge stars with narrated educational clips.</p>
+        <video class="demo" controls playsinline preload="metadata" poster="media/garden_explorer_explainer-poster.jpg">
+          <source src="media/garden_explorer_explainer.mp4" type="video/mp4" />
         </video>
-        <span class="demo-cap">Homeostasis walkthrough — surplus and shortage pull the colony back toward balance, with the feedback loop drawn as it happens.</span>
+        <span class="demo-cap">Garden Explorer — a calm offline garden where chores and stars teach how plants and animals live.</span>
+
+        <p><strong>Solar System Explorer</strong> — fly a spaceship or tour a narrated orrery, then open Learn-more clips from the Sun through the outer system.</p>
         <video class="demo" controls playsinline preload="metadata" poster="media/solar_system_explorer_explainer-poster.jpg">
           <source src="media/solar_system_explorer_explainer.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video — <a href="media/solar_system_explorer_explainer.mp4">download the clip</a>.
         </video>
-        <span class="demo-cap">Solar System Explorer explainer — a little tour of the Sun and its planets, with clip cards she can open herself.</span>
+        <span class="demo-cap">Solar System Explorer — plot, burn, coast through the belt, and park in orbit with clip cards she can open herself.</span>
+
+        <p><strong>Math Explorer</strong> — every number is a set of cubes she can count; narrated tutorials for + − × ÷, practice that re-counts mistakes, and story games (chickens, trains, coins).</p>
         <video class="demo" controls playsinline preload="metadata" poster="media/math_explorer_explainer-poster.jpg">
           <source src="media/math_explorer_explainer.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video — <a href="media/math_explorer_explainer.mp4">download the clip</a>.
         </video>
-        <span class="demo-cap">Math Explorer explainer — block tutorials for + − × ÷, story games (chickens, trains, coins), and practice that re-counts wrong answers instead of just marking them wrong.</span>
-        <video class="demo" controls playsinline preload="metadata" poster="media/math_explorer_walkthrough-poster.jpg">
-          <source src="media/math_explorer_walkthrough.mp4" type="video/mp4" />
-          Your browser doesn't support embedded video — <a href="media/math_explorer_walkthrough.mp4">download the clip</a>.
+        <span class="demo-cap">Math Explorer — block math you can see, touch, and hear.</span>
+
+        <p><strong>Language Explorer</strong> — bilingual English/Spanish reading and writing: sentence matching, books, alphabet tracing, and voice-to-writing when the hub is reachable.</p>
+        <video class="demo" controls playsinline preload="metadata" poster="media/language_explorer_explainer-poster.jpg">
+          <source src="media/language_explorer_explainer.mp4" type="video/mp4" />
         </video>
-        <span class="demo-cap">Math Explorer walkthrough — the launch intro tour, a block tutorial, practice, and the story games end-to-end.</span>
-        <p>Built in <strong>Godot 4.3</strong> for a landscape Android appliance: a catalog-driven kiosk shell, per-game APKs, baked <strong>ElevenLabs</strong> narration with an OS-TTS fallback, and explainer videos playable from gold ▶ chips under each tile. Ant Explorer models caste roles and nest homeostasis; Solar System Explorer is a narrated flyer with offline planet clips; Math Explorer makes every number a set of cubes she can count.</p>
+        <span class="demo-cap">Language Explorer — words she can hear, tap, spell, and write on the console.</span>
+
+        <p>Built in <strong>Godot 4.3</strong> for a landscape Android appliance: catalog-driven kiosk shell, per-game APKs, baked <strong>ElevenLabs</strong> narration, and the <strong>stars</strong> format — short educational clips as glowing rewards inside each world. Full walkthroughs, screenshots, and sample clips live on the public portal.</p>
         <div class="tags">
-          <span class="tag">Godot 4.3</span><span class="tag">Android kiosk</span><span class="tag">ElevenLabs VO</span><span class="tag">Educational games</span><span class="tag">Homeostasis sim</span><span class="tag">Procedural math</span>
+          <span class="tag">Godot 4.3</span><span class="tag">Android kiosk</span><span class="tag">ElevenLabs VO</span><span class="tag">Educational games</span><span class="tag">Homeostasis sim</span><span class="tag">Bilingual EN/ES</span>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://starlearner.dylanmccapes.systems/" target="_blank" rel="noopener">
+            Open Star Learner portal
+          </a>
+          <a class="btn" href="https://github.com/dmccapes4/StarLearner" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- Kangaroo Park -->
+    <details class="card">
+      <summary>
+        <div class="s-main">
+          <div class="s-title"><span class="kind">Custom Linux Appliance · 3D Paleo-Safari</span><h3>Kangaroo Park</h3></div>
+          <p class="s-one">A mainline Linux handheld appliance on Moto G Play hardware — U-Boot, DRM/GLES, and a narrated 3D safari of sixteen Australian Cretaceous and Pleistocene animals.</p>
+        </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="body">
+        <p class="highlight">Take a commodity Snapdragon 680 phone, replace Android with <strong>U-Boot and mainline Linux</strong> on an ext4 userdata rootfs, and boot straight into a narrated 3D paleontology safari — sixteen prehistoric creatures from Queensland’s Winton Formation through Ice Age Australia, built for a child’s hands.</p>
+        <img class="demo" src="media/kangaroo_park_safari.png" alt="Kangaroo Park Safari — Cooper (Australotitan cooperensis) in a low-poly Cretaceous woodland with walk, listen, and flora controls" width="1600" height="720" loading="lazy" />
+        <span class="demo-cap">Kangaroo Park Safari — visiting Cooper (<em>Australotitan cooperensis</em>) with one-thumb walk, voice narration, and period flora controls.</span>
+        <video class="demo" controls playsinline preload="metadata" poster="media/kangaroo_park_winton_walkthrough-poster.jpg">
+          <source src="media/kangaroo_park_winton_walkthrough.mp4" type="video/mp4" />
+          Your browser doesn't support embedded video — <a href="media/kangaroo_park_winton_walkthrough.mp4">download the clip</a>.
+        </video>
+        <span class="demo-cap">Contiguous Winton floodplain walkthrough (~1.5&nbsp;min, sound on): walking the trail across Cretaceous habitats with baked ElevenLabs narration.</span>
+        <p>Because museum-grade 3D meshes barely exist for Australian megafauna within mobile polygon budgets, creatures are compiled from single-source <span class="mono">.jsonl</span> anatomical specs in headless <strong>Blender 4.5</strong> (<span class="mono">poly_factory.py</span>) grounded in fossil linear measurements (such as <em>Australotitan</em> femur <span class="mono">EMF164</span> at 2.146&nbsp;m) — spanning <em>Australotitan</em>, <em>Diamantinasaurus</em> (Matilda), <em>Muttaburrasaurus</em>, <em>Kronosaurus</em>, <em>Australovenator</em>, <em>Leaellynasaura</em>, <em>Procoptodon</em>, <em>Diprotodon</em>, <em>Thylacoleo</em>, <em>Megalania</em>, <em>Meiolania</em>, and <em>Genyornis</em>. A <strong>Terrible Lizard Review Driver</strong> renders standardized 5-angle orthographic grids and runs multi-model vision audits to catch joint, silhouette, and occlusion defects before packaging.</p>
+        <p>On hardware, Kangaroo Park runs directly on <span class="mono">motorola,fogona</span> (<span class="mono">SM6225</span>) via an Android-packaged <strong>U-Boot</strong> boot image, custom device tree (<span class="mono">ICNL9916C</span> display/touch, <span class="mono">RT9426A</span> fuel gauge and charger policy, Adreno GPU), USB NCM maintenance networking, and a 16&nbsp;GiB sparse-flashed Linux rootfs. Runtime image streaming enforces explicit 144&nbsp;MiB GPU texture and 128&nbsp;MiB CPU decode reservations synchronized to <span class="mono">frame_post_draw</span> so large sprite/atlas pages never spike mobile memory.</p>
+        <div class="tags">
+          <span class="tag">Mainline Linux · U-Boot</span><span class="tag">Snapdragon 680 (SM6225)</span><span class="tag">Godot 4.3 · DRM/GLES</span><span class="tag">Blender 4.5 · glTF</span><span class="tag">Vision QA pipeline</span><span class="tag">ElevenLabs VO</span>
         </div>
         <div class="links">
           <a class="btn primary" href="https://github.com/dmccapes4/StarLearner" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-            View on GitHub
+            View in StarLearner repo
+          </a>
+          <a class="btn" href="https://starlearner.dylanmccapes.systems/" target="_blank" rel="noopener">
+            Star Learner portal
           </a>
         </div>
       </div>
