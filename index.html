@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dylan McCapes — Systems Engineer</title>
-<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI, bare-metal, and mobile systems. Projects: 2ndOpinionMD, kyrios-os, Conflux Atlas, Star Learner, Kangaroo Park, FullMetalPacket, CodeScope, ProScope, OGrE, the MCP Learning Engine, and an AI-systems consulting curriculum." />
+<meta name="description" content="Dylan McCapes — systems engineer building end-to-end AI, bare-metal, and mobile systems. Projects: FullMetalPacket, cur.os::onyx-ox) (κυριος), 2ndOpinionMD, Star Learner, Kangaroo Park, CodeScope, ProScope, OGrE, the MCP Learning Engine, and an AI-systems consulting curriculum." />
 <style>
   :root{
     --bg:#0b0e14;
@@ -115,6 +115,8 @@
     border:1px solid var(--border);background:#000;box-shadow:var(--shadow)
   }
   img.demo{height:auto;background:var(--panel);object-fit:cover}
+  .demo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+  .demo-pair .demo{margin:0}
   .demo-cap{display:block;color:var(--muted);font-size:.82rem;margin:-6px 0 16px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
   .tag{
@@ -138,6 +140,7 @@
     .wrap{padding:32px 16px 60px}
     summary{padding:18px}
     .body{padding:0 18px 18px}
+    .demo-pair{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -173,11 +176,68 @@
   </header>
 
   <div class="section-head">
-    <h2>Projects <span class="count">/ 11</span></h2>
+    <h2>Projects <span class="count">/ 10</span></h2>
     <button class="toggle-all" id="toggleAll" aria-expanded="false">Expand all</button>
   </div>
 
   <main class="cards" id="cards">
+
+    <!-- FullMetalPacket -->
+    <details class="card">
+      <summary>
+        <div class="s-main">
+          <div class="s-title"><span class="kind">Code Intelligence</span><h3>FullMetalPacket</h3></div>
+          <p class="s-one">An autonomous codebase-analysis engine that turns an unfamiliar repo into an executive-grade report.</p>
+        </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="body">
+        <p class="highlight">Point it at a codebase you've never seen and it tells you how the thing actually works — and where the bodies are buried.</p>
+        <p>A hybrid-RAG pipeline (<strong>ripgrep + embeddings</strong>) runs a <strong>probe → gap → report</strong> loop across ten dimensions of a system — data layer, APIs, UX, security, testing, and more — with timestamped human-in-the-loop governance gates, dual-written logs, and per-run metadata.</p>
+        <p>The real test: executives wanted to know whether two sister companies' shower-controller programs (<strong>Moen</strong> and <strong>Aqualisa</strong>) could be merged. Instead of months of manual manager review, FullMetalPacket analyzed every codebase and produced reports that spoke for themselves — the decision was made <em>not</em> to merge.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Hybrid RAG</span><span class="tag">ripgrep</span><span class="tag">Embeddings</span><span class="tag">Agentic pipeline</span><span class="tag">HITL gates</span>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dmccapes4/FullMetalPacket" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- cur.os::onyx-ox) (κυριος) -->
+    <details class="card">
+      <summary>
+        <div class="s-main">
+          <div class="s-title"><span class="kind">Bare-Metal ARM64 OS · Graph &amp; Handheld Fleet</span><h3><span class="mono">cur.os::onyx-ox)</span> (κυριος)</h3></div>
+          <p class="s-one">A bare-metal Raspberry Pi 5 intelligence-graph OS, zero-perturbation audit supervisor, GPi Case 2W Koine Greek handheld, desktop polytonic workbench, and crystal-less BLE instruments.</p>
+        </div>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="body">
+        <p class="highlight">What if the operating system itself owned the knowledge graph, port authority, decay clock, and cryptographic trace chain — with no Linux kernel underneath? <strong>kyrios</strong> boots straight from SD into a freestanding C and ARM64 assembly kernel on a Raspberry Pi 5, exposing HDMI, USB keyboard, UART, and <span class="mono">wolfSSH</span> directly into the graph, surrounded by purpose-built handhelds and bench instruments.</p>
+        <div class="demo-pair">
+          <img class="demo" src="media/kyrios_gadget_koine_reader.jpg" alt="RetroFlag GPi Case 2W handheld running the 640x480 Koine Greek Reader on John 1:1–5 with live word-mode parsing" width="1246" height="2048" loading="lazy" />
+          <img class="demo" src="media/kyrios_gadget_lexicon_arche.jpg" alt="RetroFlag GPi Case 2W handheld showing the English Lexicon, Grammar, and Pronunciation card for ἀρχῇ" width="1246" height="2048" loading="lazy" />
+        </div>
+        <span class="demo-cap"><strong>gadget</strong> (RetroFlag GPi Case 2W, Pi Zero 2 W, 512&nbsp;MB RAM) — KMS 640×480 DPI bring-up, PWM stereo audio, safe GPIO shutdown, English X11 launcher, and gamepad-driven <strong>Koine Greek Reader</strong> (<span class="mono">SBLGNT</span> + 5,466-lemma MorphGNT lexicon + spoken audio + <span class="mono">ddgr</span>/<span class="mono">w3m</span> terminal search).</span>
+        <img class="demo" src="media/kyrios_ottentos_workbench.png" alt="Ottentos polytonic Greek editor and study workbench — 3x3 keypad lattice, spoken audio controls, MorphGNT parse, and UChicago Logeion lexicon entries" width="1340" height="820" loading="lazy" />
+        <span class="demo-cap"><strong>ottentos</strong> — the desktop SDL2/PyGame polytonic Greek keypad editor and study workbench, combining an orthogonal 3×3 Onset × Cadence phonotactic state machine with eSpeak-NG + ElevenLabs speech, MorphGNT parsing, and UChicago Logeion classical lexica.</span>
+        <p>Inside <span class="mono">cur.os::onyx-ox)</span>, memory is partitioned into bounded document spaces addressed by logical port numbers (<span class="mono">7037</span> operator, <span class="mono">7038</span> zero-perturbation audit, <span class="mono">7040–7044</span> dynamic tool spaces). Every operation records an append-only SHA-256 hash-chained trace in <span class="mono">record.jsonl</span>; a document’s <strong>clew</strong> reconstructs its complete lineage, while a <span class="mono">rho</span> decay schedule ages unreferenced state toward policy-governed eviction. Across direct Ethernet, UART, and SWD (<span class="mono">BCM2712</span> DAP), a paired Kali node (<strong>onyx</strong>) inspects tables and clews on port <span class="mono">7038</span> without writing trace entries or perturbing decay weights.</p>
+        <p>The repository spans the full hardware fleet: a 206-check ASan/UBSan C + Python host suite recomputing every table entry, SHA-256 link, and decay weight from raw memory; a five-role local <strong>Llama 3.2</strong> enrichment pipeline (<span class="mono">poetry_journal</span>) enforcing <span class="mono">create-after</span> ordering across native tool ports; <strong>herrij</strong> (Pi 5 Bookworm application relay + SPI DRM console) and <strong>krotoa</strong> (Debian 12 Bookworm ARM64 console base &amp; guarded <span class="mono">CW2217</span>/<span class="mono">SC89890H</span> charging modules on <span class="mono">SM6225</span>); and <strong>pico2w-meter</strong>, freestanding <span class="mono">RP2350</span> BLE 5.2 voltmeter firmware that boots without an external 12&nbsp;MHz crystal and disciplines its internal ring oscillator to ~1.3&nbsp;ppm against <span class="mono">CYW43439</span> BLE connection events.</p>
+        <div class="tags">
+          <span class="tag">ARM64 Assembly / C</span><span class="tag">Raspberry Pi 5 · BCM2712</span><span class="tag">Circle · wolfSSH</span><span class="tag">GPi Case 2W · KMS</span><span class="tag">RP2350 BLE · ROSC</span><span class="tag">PyGame · Polytonic Greek</span><span class="tag">Llama 3.2</span>
+        </div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dmccapes4/-os" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </details>
 
     <!-- 2ndOpinionMD -->
     <details class="card">
@@ -199,68 +259,6 @@
           <a class="btn primary" href="https://2ndopinionmd.ai" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
             Visit 2ndopinionmd.ai
-          </a>
-        </div>
-      </div>
-    </details>
-
-    <!-- kyrios-os -->
-    <details class="card">
-      <summary>
-        <div class="s-main">
-          <div class="s-title"><span class="kind">Bare-Metal ARM64 OS · Graph Authority</span><h3>kyrios-os</h3></div>
-          <p class="s-one">A bare-metal Raspberry Pi 5 operating system where memory is an intelligence graph — paired with an external audit supervisor, a polytonic Greek workbench, and crystal-less BLE instruments.</p>
-        </div>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="body">
-        <p class="highlight">What if the operating system itself owned the knowledge graph, port authority, decay clock, and cryptographic trace chain — with no Linux kernel underneath? <strong>kyrios</strong> boots straight from SD into a freestanding C and ARM64 assembly kernel on a Raspberry Pi 5, exposing HDMI, USB keyboard, UART, and <span class="mono">wolfSSH</span> directly into the graph.</p>
-        <img class="demo" src="media/kyrios_ottentos_workbench.png" alt="Ottentos polytonic Greek editor and study workbench inside kyrios-os — 3x3 keypad lattice, spoken audio controls, MorphGNT parse, and UChicago Logeion lexicon entries" width="1340" height="820" loading="lazy" />
-        <span class="demo-cap">Ottentos — the standalone SDL2/PyGame polytonic Greek keypad editor and study workbench in <span class="mono">kyrios-os</span>, combining a 3×3 Onset × Cadence phonotactic state machine with eSpeak-NG + ElevenLabs speech, MorphGNT parsing, and UChicago Logeion classical lexica.</span>
-        <p>Inside <span class="mono">_cur.os::onyx-ox)</span>, memory is partitioned into bounded document spaces addressed by logical port numbers (<span class="mono">7037</span> operator, <span class="mono">7038</span> zero-perturbation audit, <span class="mono">7040–7044</span> dynamic tool spaces). Every operation records an append-only SHA-256 hash-chained trace in <span class="mono">record.jsonl</span>; a document’s <strong>clew</strong> reconstructs its complete lineage, while a <span class="mono">rho</span> decay schedule ages unreferenced state toward policy-governed eviction. Across direct Ethernet, UART, and SWD (<span class="mono">BCM2712</span> DAP), a paired Kali node (<strong>onyx</strong>) reads tables and clews on port <span class="mono">7038</span> without writing trace entries or perturbing decay weights.</p>
-        <p>Around the kernel sits a full hardware-and-bench suite: a 206-check ASan/UBSan C + Python host harness that recomputes every table entry, SHA-256 link, and decay weight from raw memory; a five-role local <strong>Llama 3.2</strong> enrichment pipeline (<span class="mono">poetry_journal</span>) enforcing <span class="mono">create-after</span> prerequisite ordering across native tool ports; <strong>ottentos</strong> for polytonic Greek composition and lexical study; and <strong>pico2w-meter</strong>, freestanding <span class="mono">RP2350</span> BLE 5.2 voltmeter firmware that boots without an external 12&nbsp;MHz crystal and disciplines its internal ring oscillator to ~1.3&nbsp;ppm against <span class="mono">CYW43439</span> BLE connection events.</p>
-        <div class="tags">
-          <span class="tag">ARM64 Assembly / C</span><span class="tag">Raspberry Pi 5 · BCM2712</span><span class="tag">Circle · wolfSSH</span><span class="tag">Hash-chained provenance</span><span class="tag">RP2350 BLE · ROSC</span><span class="tag">PyGame · Polytonic Greek</span><span class="tag">Llama 3.2</span>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://github.com/dmccapes4/-os" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
-    </details>
-
-    <!-- Conflux Atlas -->
-    <details class="card">
-      <summary>
-        <div class="s-main">
-          <div class="s-title"><span class="kind">Evidence Ledger · Demographic Simulation</span><h3>Conflux Atlas</h3></div>
-          <p class="s-one">A confidence-aware atlas of MENA religious demography — sources make claims, censuses settle them, and trust is earned, not asserted.</p>
-        </div>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="body">
-        <p class="highlight">Demographics get argued endlessly, but almost nobody keeps score. Conflux Atlas treats religious shares and migrations as <strong>claims that settle later</strong> — every source carries a Beta trust posterior that only moves when reality lands a hit or a miss.</p>
-        <video class="demo" controls playsinline preload="metadata" poster="media/conflux-alpha-poster.jpg">
-          <source src="media/conflux-alpha-narrated.mp4" type="video/mp4" />
-          <source src="media/conflux-alpha.mov" type="video/quicktime" />
-          Your browser doesn't support embedded video — <a href="media/conflux-alpha-narrated.mp4">download the clip</a>.
-        </video>
-        <span class="demo-cap">Narrated alpha film (~3.5&nbsp;min, sound on): a real Natural Earth map of the desk — Morocco to Iran — where fill brightness is citation confidence, outlines mix Muslim/Christian/Jewish RGB, and migration arcs fire through five historical beacons from the 1923 Lausanne exchange to the Syrian Civil War. The narration says the honest part out loud: dim fills are missing data, not a rendering bug.</span>
-        <p>Underneath is an <strong>evidence graph with connascence-typed edges</strong> — structural (shared methodology discounts corroboration), conceptual (complement and conservation constraints), co-variance (FDR-gated hypothesis edges), temporal (shock windows) — and a <strong>settlement loop</strong>: recording a claim is free; only settled outcomes move source trust. Pre-registered backtests (fixed 1975 cut, Winkler interval scores) and a sparsity→simulation bridge that backfills the thin pre-1920 record with honestly widening bands.</p>
-        <p>LLMs appear only as <strong>heuristic management infrastructure</strong>: schema-constrained local models propose event attributions and conceptual couplings, deterministic verifiers gate every write, and the LLM itself carries a trust posterior like any other source. Built in an overnight sprint on components proven in my other systems — the Beta-Bernoulli core from the MCP Learning Engine, connascence and graph lifecycle from OGrE.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Evidence graph</span><span class="tag">Beta-Bernoulli settlement</span><span class="tag">Pre-registered backtests</span><span class="tag">Canvas · Natural Earth</span><span class="tag">Piper TTS</span>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="/conflux-atlas/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-            Launch the interactive atlas
-          </a>
-          <a class="btn" href="https://github.com/dmccapes4/conflux-atlas" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-            View on GitHub
           </a>
         </div>
       </div>
@@ -356,31 +354,6 @@
           </a>
           <a class="btn" href="https://starlearner.dylanmccapes.systems/" target="_blank" rel="noopener">
             Star Learner portal
-          </a>
-        </div>
-      </div>
-    </details>
-
-    <!-- FullMetalPacket -->
-    <details class="card">
-      <summary>
-        <div class="s-main">
-          <div class="s-title"><span class="kind">Code Intelligence</span><h3>FullMetalPacket</h3></div>
-          <p class="s-one">An autonomous codebase-analysis engine that turns an unfamiliar repo into an executive-grade report.</p>
-        </div>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
-      </summary>
-      <div class="body">
-        <p class="highlight">Point it at a codebase you've never seen and it tells you how the thing actually works — and where the bodies are buried.</p>
-        <p>A hybrid-RAG pipeline (<strong>ripgrep + embeddings</strong>) runs a <strong>probe → gap → report</strong> loop across ten dimensions of a system — data layer, APIs, UX, security, testing, and more — with timestamped human-in-the-loop governance gates, dual-written logs, and per-run metadata.</p>
-        <p>The real test: executives wanted to know whether two sister companies' shower-controller programs (<strong>Moen</strong> and <strong>Aqualisa</strong>) could be merged. Instead of months of manual manager review, FullMetalPacket analyzed every codebase and produced reports that spoke for themselves — the decision was made <em>not</em> to merge.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Hybrid RAG</span><span class="tag">ripgrep</span><span class="tag">Embeddings</span><span class="tag">Agentic pipeline</span><span class="tag">HITL gates</span>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://github.com/dmccapes4/FullMetalPacket" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.2-3.37-1.2-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-            View on GitHub
           </a>
         </div>
       </div>
